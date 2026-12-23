@@ -42,11 +42,11 @@ Each exercise lives in its own `.c` file inside its corresponding level folder, 
 exercises-with-threads/
 ├── Makefile
 ├── README.md
-├── level-1/
+├── <level-1>/
 │   ├── 01_hello_world.c
 │   ├── 02_thread_id.c
 │   └── ...
-├── level-2/
+├── <level-2>/
 │   ├── 11_global_counter.c
 │   └── ...
 └── ...
@@ -73,9 +73,9 @@ run:
 		exit 1; \
 	fi
 	@num=$$(printf "%02d" "$(n)"); \
-	matches=(level-*/"$${num}"_*.c); \
+	matches=(*/"$${num}"_*.c); \
 	if [ ! -e "$${matches[0]}" ]; then \
-		echo "No file found matching level-*/$${num}_*.c" >&2; \
+		echo "No file found matching */$${num}_*.c" >&2; \
 		exit 1; \
 	fi; \
 	if [ $${#matches[@]} -gt 1 ]; then \
@@ -92,7 +92,7 @@ run:
 ### Usage
 
 ```bash
-# Run exercise 1 (matches level-*/01_*.c)
+# Run exercise 1 (matches */01_*.c)
 make run n=1
 
 # Zero-padded numbers also work
